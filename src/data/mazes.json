@@ -1,0 +1,56 @@
+[
+  {
+    "nome": "Fase 1 — Primeiro circuito",
+    "dica": "Leve o elétron da placa (☀) até a lâmpada (💡). Pegue os fótons (✦) e fuja do curto-circuito (⚡)!",
+    "mapa": [
+      "###########",
+      "#S...#*...#",
+      "#.##.#.##.#",
+      "#.#*...#..#",
+      "#.#.####.##",
+      "#...X..#..#",
+      "###.##.##.#",
+      "#*.....#.L#",
+      "###########"
+    ],
+    "patrulhas": []
+  },
+  {
+    "nome": "Fase 2 — Corrente com interferência",
+    "dica": "Uma faísca (🔥) patrulha o circuito. Espere a hora certa para passar!",
+    "mapa": [
+      "###########",
+      "#S..#...*.#",
+      "##.##.#.#.#",
+      "#*.....#..#",
+      "#.####.##.#",
+      "#..*.X....#",
+      "#.##.####.#",
+      "#....*..#L#",
+      "###########"
+    ],
+    "patrulhas": [
+      [[5, 6], [5, 7], [5, 8], [5, 9]],
+      [[1, 5], [1, 6], [1, 7], [1, 8], [1, 9]]
+    ]
+  },
+  {
+    "nome": "Fase 3 — Usina completa",
+    "dica": "Duas faíscas e um curto-circuito. Calma e atenção, engenheiro!",
+    "mapa": [
+      "###########",
+      "#S.*#.....#",
+      "#.#.#.###.#",
+      "#.#...#*#.#",
+      "#.###.#.#.#",
+      "#..X..#...#",
+      "##.####.#.#",
+      "#*......#L#",
+      "###########"
+    ],
+    "patrulhas": [
+      [[7, 2], [7, 3], [7, 4], [7, 5], [7, 6], [7, 7]],
+      [[1, 9], [2, 9], [3, 9], [4, 9], [5, 9]]
+    ]
+  }
+]

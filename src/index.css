@@ -1,0 +1,171 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', system-ui, sans-serif;
+
+  --color-space-950: #030716;
+  --color-space-900: #050b1f;
+  --color-space-800: #0a1533;
+  --color-space-700: #11204a;
+  --color-space-600: #1a2e63;
+  --color-sun-50: #fff9db;
+  --color-sun-200: #ffe680;
+  --color-sun-300: #ffd84a;
+  --color-sun-400: #ffc21a;
+  --color-sun-500: #ffa600;
+  --color-flare-400: #ff9233;
+  --color-flare-500: #ff7a00;
+  --color-flare-600: #e85d00;
+  --color-sky-300: #7cc8ff;
+  --color-sky-400: #3fb0ff;
+  --color-sky-500: #1a8cff;
+  --color-leaf-300: #7df0a8;
+  --color-leaf-400: #3ddc84;
+  --color-leaf-500: #16b866;
+  --color-danger: #ff5470;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-space-900);
+  color: #eaf1ff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* fundo de "centro de ciência": grade holográfica + brilho solar */
+.bg-holo {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(255, 166, 0, 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(26, 140, 255, 0.18), transparent 60%),
+    linear-gradient(rgba(124, 200, 255, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    linear-gradient(90deg, rgba(124, 200, 255, 0.05) 1px, transparent 1px) 0 0 / 40px 40px,
+    var(--color-space-900);
+  background-attachment: fixed;
+}
+
+.glass {
+  background: linear-gradient(160deg, rgba(26, 46, 99, 0.55), rgba(10, 21, 51, 0.7));
+  border: 1px solid rgba(124, 200, 255, 0.16);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.02) inset,
+    0 20px 50px -20px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+}
+
+.glow-sun {
+  box-shadow: 0 0 30px rgba(255, 194, 26, 0.35), 0 0 80px rgba(255, 122, 0, 0.15);
+}
+
+.text-gradient-sun {
+  background: linear-gradient(90deg, #fff6c2, #ffc21a 35%, #ff7a00);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scan-line {
+  position: relative;
+  overflow: hidden;
+}
+.scan-line::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 0%, rgba(124, 200, 255, 0.06) 50%, transparent 100%);
+  background-size: 100% 6px;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+/* range slider grande, bom para toque */
+input[type='range'].range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 14px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-sun-400) var(--fill, 50%), rgba(124, 200, 255, 0.15) var(--fill, 50%));
+  outline: none;
+}
+input[type='range'].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9db, #ffc21a 55%, #ff7a00);
+  border: 3px solid #050b1f;
+  box-shadow: 0 0 0 2px #ffc21a, 0 0 18px rgba(255, 194, 26, 0.6);
+  cursor: pointer;
+}
+input[type='range'].range::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #fff9db, #ffc21a 55%, #ff7a00);
+  border: 3px solid #050b1f;
+  box-shadow: 0 0 0 2px #ffc21a, 0 0 18px rgba(255, 194, 26, 0.6);
+  cursor: pointer;
+}
+input[type='range'].range:focus-visible {
+  box-shadow: 0 0 0 3px rgba(124, 200, 255, 0.6);
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--color-sky-300);
+  outline-offset: 2px;
+}
+
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+.animate-pulse-glow {
+  animation: pulse-glow 2.4s ease-in-out infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -40;
+  }
+}
+.flow-dash {
+  stroke-dasharray: 8 12;
+  animation: dash 0.8s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-pulse-glow,
+  .flow-dash {
+    animation: none;
+  }
+}
+
+/* modo apresentação em tela cheia */
+:fullscreen {
+  background: var(--color-space-900);
+}
